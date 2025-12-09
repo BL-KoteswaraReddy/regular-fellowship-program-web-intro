@@ -173,3 +173,18 @@ function deleteContact(addressBookArray,searchName)
     console.log("Total contacts "+JSON.stringify(addressBookArray, null, 2));
 }
 deleteContact(addressBookArray,"Ramarao");
+
+
+
+// UC 6 Ability to find number of contacts in the address book
+let total = 0;
+function findCounts(total,contact)
+{
+    return total+1;
+}
+function countingContacts(addressBookArray)
+{
+    return addressBookArray.reduce(findCounts,0);
+}
+let countAccounts = countingContacts(addressBookArray);
+console.log("Counting accounts "+countAccounts);
