@@ -65,12 +65,9 @@ class AddressBook
         this.email = email;
        }
 }
-let contactOne = new AddressBook("kotireddy","malle","Mantralayam","kurnool","Andhra pradesh","361001","9581812121","koti@gmail.com");
-console.log(contactOne);
-console.log("UC 1 Contact created successfully");
 try {
     let contactOne = new AddressBook(
-        "i",
+        "Koteswara",
         "Reddy",
         "Mantralayam",
         "Kurnool",
@@ -79,12 +76,46 @@ try {
         "9581812121",
         "koti@gmail.com"
     );
-
-    console.log(contactOne);
-    console.log("Contact created successfully!");
-
+    let contactTwo = new AddressBook(
+        "Harinath",
+        "Reddy",
+        "Mantralayam",
+        "Kurnool",
+        "AndhraPradesh",
+        "400088",
+        "9581812121",
+        "koti@gmail.com"
+    );
+    let contactThree = new AddressBook(
+        "Babu",
+        "Mallela",
+        "Mantralayam",
+        "Kurnool",
+        "AndhraPradesh",
+        "400088",
+        "9581812121",
+        "koti@gmail.com"
+    );
+    let contactFour = new AddressBook(
+        "Ramarao",
+        "Nandamuri",
+        "Mantralayam",
+        "Kurnool",
+        "AndhraPradesh",
+        "400088",
+        "9581809809",
+        "koti@gmail.com"
+    );
+//UC 3 Ability to create a New Address Book array and add new Contacts to it
+   let addressBookArray = new Array();
+   addressBookArray.push(contactOne);
+   addressBookArray.push(contactTwo);
+   addressBookArray.push(contactThree);
+   addressBookArray.push(contactFour);
+   console.log("UC 3 creating new Address Book array and adding new contacts ", addressBookArray);
 } 
 catch (error) 
 {
     console.error("Error:", error.message);
 }
+
