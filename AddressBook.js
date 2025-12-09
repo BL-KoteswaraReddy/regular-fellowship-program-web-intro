@@ -158,4 +158,18 @@ editDetails(addressBookArray,"Ramarao",
     city:"Gadwal",
     state:"Telangana"
 });
-console.log("UC 4 creating new Address Book array and adding new contacts ", addressBookArray);
+//console.log("UC 4 creating new Address Book array and adding new contacts ", addressBookArray);
+
+//UC 5 Ability to find a person with name delete it from the array
+function deleteContact(addressBookArray,searchName)
+{
+    let index = addressBookArray.findIndex(contact=>contact.firstName.toLowerCase()==searchName.toLowerCase());
+    if(index === -1)
+    {
+        console.log("No contact is found with this name ",searchName);
+    }
+    let deleteContact = addressBookArray.splice(index,1)[0];
+    console.log("Successfully 1 contact in AddressBook deleted"+(JSON.stringify(deleteContact, null, 2)));
+    console.log("Total contacts "+JSON.stringify(addressBookArray, null, 2));
+}
+deleteContact(addressBookArray,"Ramarao");
