@@ -65,7 +65,10 @@ class AddressBook
         this.email = email;
        }
 }
-try {
+//UC 3 Ability to create a New Address Book array and add new Contacts to it
+   let addressBookArray = new Array();
+try 
+{
     let contactOne = new AddressBook(
         "Koteswara",
         "Reddy",
@@ -106,16 +109,53 @@ try {
         "9581809809",
         "koti@gmail.com"
     );
-//UC 3 Ability to create a New Address Book array and add new Contacts to it
-   let addressBookArray = new Array();
+    
    addressBookArray.push(contactOne);
    addressBookArray.push(contactTwo);
    addressBookArray.push(contactThree);
    addressBookArray.push(contactFour);
-   console.log("UC 3 creating new Address Book array and adding new contacts ", addressBookArray);
+   //console.log("UC 3 creating new Address Book array and adding new contacts ", addressBookArray);
 } 
 catch (error) 
 {
     console.error("Error:", error.message);
 }
 
+//UC 4 Editing contact details
+function editDetails(addressBookArray,nameToSearch,updateDetails)
+{
+    let index = addressBookArray.findIndex(contact =>
+    contact.firstName.toLowerCase()===nameToSearch.toLowerCase()||
+    contact.lastName.toLowerCase()===nameToSearch.toLowerCase());
+    
+    if(index===-1)
+    {
+        console.log("Contact name not found with name ", nameToSearch);
+        return;
+    }
+    try
+    {
+        let oldContact = addressBookArray[index];
+        let newContact = new AddressBook
+        (updateDetails.firstName || oldContact.firstName,
+            updateDetails.lastName || oldContact.lastName,
+            updateDetails.address||oldContact.address,
+            updateDetails.city || oldContact.city,
+            updateDetails.state || oldContact.state,
+            updateDetails.zip || oldContact.zip,
+            updateDetails.phone||oldContact.phone,
+            updateDetails.email || oldContact.email
+        )
+        addressBookArray[index] = newContact;
+    }
+    catch(error)
+    {
+        console.log("Update failed:",error.message);
+    }
+}
+editDetails(addressBookArray,"Ramarao",
+    {phone:"7783787878",
+    city:"Gadwal",
+    state:"Telangana"
+});
+console.log("UC 4 creating new Address Book array and adding new contacts ", addressBookArray);
