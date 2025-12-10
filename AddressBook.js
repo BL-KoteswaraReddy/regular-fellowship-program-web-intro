@@ -116,8 +116,8 @@ try
     let contactFive = new AddressBook(
         "Ramarao",
         "Nandamuri",
-        "Mantralayam",
-        "Krishna",
+        "Yemmiganur",
+        "Kurnool",
         "AndhraPradesh",
         "400088",
         "9581809809",
@@ -230,10 +230,43 @@ function searchByState(addressBookArray,city)
 //console.log("contact found based on city ", personSearchByState);
 
 
-//Ability to view Persons by City or State - Use Array Functions of filter, map, reduce..
+//UC 9 Ability to view Persons by City or State - Use Array Functions of filter, map, reduce..
 function viewPersonByState(state)
 {
   return addressBookArray.filter(person => person.state.toLowerCase()===state.toLowerCase());
 }
-let viewPerson = viewPersonByState("AndhraPradesh");
-console.log("view persion based on state name ", JSON.stringify(viewPerson,null,8));
+// let viewPerson = viewPersonByState("AndhraPradesh");
+// console.log("view persion based on state name ", JSON.stringify(viewPerson,null,2));
+
+
+//UC 10 Ability to get number
+// of contact persons i.e.
+// count by City or State - Search Result will show count by city and by
+// state
+// - Use Array Functions of filter, map, reduce,
+// etc to do the check
+
+
+function countContactsBasedOnState(city)
+{
+ return addressBookArray.filter(person=>person.city.toLowerCase()===city.toLowerCase()).length;
+}
+// let countContact = countContactsBasedOnState("Kurnool");
+// console.log("count of persons in given is city ", countContact);
+
+
+// UC 11 Ability to sort the entries in the
+// address book alphabetically by
+// Person’s name
+// - Use Console to sort person details by name
+// - Use Collection Library for Sorting
+// - Override toString method to finally Print Person Entry in
+// Concole
+// - Use Java Streams
+
+function sortNameByAlphabatically()
+{
+    return addressBookArray.sort((p1,p2)=>p1.firstName.localeCompare(p2.firstName));
+}
+let sortedList = sortNameByAlphabatically();
+console.log("sorted alphabatically ",sortedList);
