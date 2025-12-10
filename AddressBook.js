@@ -79,6 +79,7 @@ try
         "9581812121",
         "koti@gmail.com"
     );
+       addressBookArray.push(contactOne);
     let contactTwo = new AddressBook(
         "Harinath",
         "Reddy",
@@ -89,6 +90,7 @@ try
         "9581812121",
         "koti@gmail.com"
     );
+         addContact(addressBookArray, contactTwo);
     let contactThree = new AddressBook(
         "Babu",
         "Mallela",
@@ -99,6 +101,7 @@ try
         "9581812121",
         "koti@gmail.com"
     );
+         addContact(addressBookArray, contactThree);
     let contactFour = new AddressBook(
         "Ramarao",
         "Nandamuri",
@@ -109,11 +112,18 @@ try
         "9581809809",
         "koti@gmail.com"
     );
-    
-   addressBookArray.push(contactOne);
-   addressBookArray.push(contactTwo);
-   addressBookArray.push(contactThree);
-   addressBookArray.push(contactFour);
+    addContact(addressBookArray, contactFour);
+    let contactFive = new AddressBook(
+        "Ramarao",
+        "Nandamuri",
+        "Mantralayam",
+        "Kurnool",
+        "AndhraPradesh",
+        "400088",
+        "9581809809",
+        "koti@gmail.com"
+    );
+    addContact(addressBookArray, contactFive);
    //console.log("UC 3 creating new Address Book array and adding new contacts ", addressBookArray);
 } 
 catch (error) 
@@ -153,11 +163,11 @@ function editDetails(addressBookArray,nameToSearch,updateDetails)
         console.log("Update failed:",error.message);
     }
 }
-editDetails(addressBookArray,"Ramarao",
-    {phone:"7783787878",
-    city:"Gadwal",
-    state:"Telangana"
-});
+//editDetails(addressBookArray,"Ramarao",
+  //  {phone:"7783787878",
+    //city:"Gadwal",
+    //state:"Telangana"
+//});
 //console.log("UC 4 creating new Address Book array and adding new contacts ", addressBookArray);
 
 //UC 5 Ability to find a person with name delete it from the array
@@ -172,8 +182,7 @@ function deleteContact(addressBookArray,searchName)
     console.log("Successfully 1 contact in AddressBook deleted"+(JSON.stringify(deleteContact, null, 2)));
     console.log("Total contacts "+JSON.stringify(addressBookArray, null, 2));
 }
-deleteContact(addressBookArray,"Ramarao");
-
+//deleteContact(addressBookArray,"Ramarao");
 
 
 // UC 6 Ability to find number of contacts in the address book
@@ -186,5 +195,27 @@ function countingContacts(addressBookArray)
 {
     return addressBookArray.reduce(findCounts,0);
 }
-let countAccounts = countingContacts(addressBookArray);
-console.log("Counting accounts "+countAccounts);
+// let countAccounts = countingContacts(addressBookArray);
+// console.log("Counting accounts "+countAccounts);
+
+
+//UC 7 Ability to ensure there is no Duplicate Entry of the same Person in the Address Book - Duplicate Check is done on Person Name
+//before adding person to Address Book. - Use Array Functions of filter, map, reduce,
+function isDuplicate(addressBookArray, firstName, lastName)
+{
+  return addressBookArray.filter(contact=>
+    contact.firstName.toLowerCase()===firstName.toLowerCase()).length>0;
+}
+function addContact(addressBookArray, contact)
+{
+    if(isDuplicate(addressBookArray,contact.firstName, contact.lastName))
+    {
+       console.log("duplicate found "+contact.firstName);
+       return;
+    }
+    else
+    {
+     addressBookArray.push(contact);
+    }
+}
+console.log("Total contact details are "+JSON.stringify(addressBookArray, null, 2));
