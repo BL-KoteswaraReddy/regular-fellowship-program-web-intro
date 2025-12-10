@@ -84,7 +84,7 @@ try
         "Harinath",
         "Reddy",
         "Mantralayam",
-        "Kurnool",
+        "Tirupati",
         "AndhraPradesh",
         "400088",
         "9581812121",
@@ -95,7 +95,7 @@ try
         "Babu",
         "Mallela",
         "Mantralayam",
-        "Kurnool",
+        "kadapa",
         "AndhraPradesh",
         "400088",
         "9581812121",
@@ -106,7 +106,7 @@ try
         "Ramarao",
         "Nandamuri",
         "Mantralayam",
-        "Kurnool",
+        "Anantapur",
         "AndhraPradesh",
         "400088",
         "9581809809",
@@ -117,7 +117,7 @@ try
         "Ramarao",
         "Nandamuri",
         "Mantralayam",
-        "Kurnool",
+        "Krishna",
         "AndhraPradesh",
         "400088",
         "9581809809",
@@ -218,4 +218,13 @@ function addContact(addressBookArray, contact)
      addressBookArray.push(contact);
     }
 }
-console.log("Total contact details are "+JSON.stringify(addressBookArray, null, 2));
+//console.log("Total contact details are "+JSON.stringify(addressBookArray, null, 2));
+
+
+//UC 8 Ability to search Person in a particular City or State - Use Array Functions of filter, map
+function searchByState(addressBookArray,city)
+{
+   return addressBookArray.filter(cityName=>cityName.city.toLowerCase()===city.toLowerCase());
+}
+let personSearchByState = searchByState(addressBookArray,"Kurnool");
+console.log("contact found based on city ", personSearchByState);
