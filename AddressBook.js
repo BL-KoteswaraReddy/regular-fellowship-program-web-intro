@@ -85,7 +85,7 @@ try
         "Reddy",
         "Mantralayam",
         "Tirupati",
-        "AndhraPradesh",
+        "Rayalaseema",
         "400088",
         "9581812121",
         "koti@gmail.com"
@@ -96,7 +96,7 @@ try
         "Mallela",
         "Mantralayam",
         "kadapa",
-        "AndhraPradesh",
+        "Rayalaseema",
         "400088",
         "9581812121",
         "koti@gmail.com"
@@ -107,7 +107,7 @@ try
         "Nandamuri",
         "Mantralayam",
         "Anantapur",
-        "AndhraPradesh",
+        "Rayalaseema",
         "400088",
         "9581809809",
         "koti@gmail.com"
@@ -226,5 +226,14 @@ function searchByState(addressBookArray,city)
 {
    return addressBookArray.filter(cityName=>cityName.city.toLowerCase()===city.toLowerCase());
 }
-let personSearchByState = searchByState(addressBookArray,"Kurnool");
-console.log("contact found based on city ", personSearchByState);
+//let personSearchByState = searchByState(addressBookArray,"Kurnool");
+//console.log("contact found based on city ", personSearchByState);
+
+
+//Ability to view Persons by City or State - Use Array Functions of filter, map, reduce..
+function viewPersonByState(state)
+{
+  return addressBookArray.filter(person => person.state.toLowerCase()===state.toLowerCase());
+}
+let viewPerson = viewPersonByState("AndhraPradesh");
+console.log("view persion based on state name ", JSON.stringify(viewPerson,null,8));
