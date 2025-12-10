@@ -268,5 +268,26 @@ function sortNameByAlphabatically()
 {
     return addressBookArray.sort((p1,p2)=>p1.firstName.localeCompare(p2.firstName));
 }
-let sortedList = sortNameByAlphabatically();
-console.log("sorted alphabatically ",sortedList);
+// let sortedList = sortNameByAlphabatically();
+// console.log("sorted alphabatically ",sortedList);
+
+
+//UC 12 Ability to sort the entries
+// in the address book by
+// City, State, or Zip - Write functions to sort person by City, State or
+// Zip
+// - Use Array Functions of filter, map, reduce, etc to.
+
+function sortByState()
+{
+    return addressBookArray.sort((s1,s2)=>s1.state.localeCompare(s2.state));
+}
+//let sortedStates = sortByState();
+//console.log("sorted based on state ", sortedStates);
+
+function sortByCity()
+{
+    return addressBookArray.sort((c1,c2)=>c1.city.localeCompare(c2.city));
+}
+let sortedCities = sortByCity();
+console.log("sorted cities based on alphabates", sortedCities);
